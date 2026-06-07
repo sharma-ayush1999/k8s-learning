@@ -1,0 +1,8 @@
+# .dockerignore — tells Docker what to exclude from the build context.
+# Smaller build context = faster builds.
+# Also prevents accidentally leaking secrets or git history into the image.
+
+.git
+.gitignore
+*.md
+*_test.go
