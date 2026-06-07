@@ -1,0 +1,23 @@
+apiVersion: apps/v1 # which API group this object belongs to
+kind: Deployment # the type of object
+metadata:
+  name: golink
+  namespace: golink
+  labels:
+    app: golink # labels are key-value pairs — used to select/filter objects
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: golink # deployment manages pods that have this label
+  template: # this is the pod blueprint
+    metadata:
+      labels:
+        app: golink # pods get this label so the selector above can find them
+    spec:
+      containers:
+        - name: golink
+          image: golink:dev
+          imagePullPolicy: IfNotPresent # use local image, don't try to pull
+          ports:
+            - containerPort: 8080
